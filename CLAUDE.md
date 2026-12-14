@@ -37,6 +37,7 @@ Herramientas comunes: `run_tool`, que solo ejecuta scripts de una lista cerrada 
 - Los datos son el replay de la carrera de Monza 2023 (`assets/monza2023.json`, en Monza_Web). Las herramientas `race_analyzer.py`, `anomaly_detector.py` y `verify_data.py` viven en `Monza_Web/tools` y están hechas en Python con la librería estándar.
 - `anomaly_detector.py` y `race_analyzer.py` son herramientas que se complementan: el analizador excluye las vueltas que marca el detector.
 - `monza2023.json` tiene licencia y no se sube a git. Ningún agente lo publica ni lo copia fuera del proyecto.
+- Lo que cite cifras de `monza2023.json` (respuestas de agentes, resultados de pruebas) tampoco se sube: no se quita de `.gitignore` sin un APTO de LICENCIAS.
 - Dependen de Monza_Web a través de `MONZA_WEB_DIR` en `.env`.
 
 ## Qué se sabe de los datos (hallazgos del 2026-12-10)
