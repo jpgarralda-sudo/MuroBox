@@ -1,0 +1,9 @@
+# Live agent reports can quote data from monza2023.json (proprietary licence, Al Kamel Systems)
+data/live-runs.json
+.env
+backend/.venv/
+__pycache__/
+.pytest_cache/
+# Agent answers quote figures derived from monza2023.json (proprietary licence)
+tests/respuestas/
+tests/resultado.md

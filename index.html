@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Muro de boxes</title>
+  <link rel="stylesheet" href="css/muro.css">
+</head>
+<body>
+  <main class="home">
+    <p class="kicker">PARRILLA Y REBUFO // CONSOLA INTERNA</p>
+    <h1 class="title">MURO DE BOXES</h1>
+    <p class="hint">Pulsa [ ABRIR MURO ] o la tecla M, o añade ?muro=1 a la dirección, para ver cómo trabajan los agentes.</p>
+    <button class="btn" type="button" data-open>[ ABRIR MURO ]</button>
+  </main>
+  <button class="btn fab" type="button" data-open>[ MURO ]</button>
+
+  <dialog id="muro" class="muro" role="dialog" aria-modal="true" aria-labelledby="muro-title">
+    <div class="panel">
+      <header class="head">
+        <h2 id="muro-title">MURO DE BOXES</h2>
+        <div class="tabs" role="tablist">
+          <button class="btn tab" type="button" role="tab" id="tab-flow" aria-controls="view-flow" aria-selected="true" data-tab="flow">[ FLUJO ]</button>
+          <button class="btn tab" type="button" role="tab" id="tab-history" aria-controls="view-history" aria-selected="false" data-tab="history">[ HISTORIAL ]</button>
+        </div>
+        <span id="mode" class="demo" tabindex="0" title="Ejecuciones guionizadas; los mensajes se basan en hallazgos reales de las herramientas del 2026-12-10">DEMO</span>
+        <button class="btn" type="button" id="close" aria-label="Cerrar">[ X ]</button>
+      </header>
+
+      <section id="view-flow" class="view flow" role="tabpanel" aria-labelledby="tab-flow">
+        <div class="bar">
+          <span id="run-title"></span>
+          <span id="status" class="status"></span>
+          <span class="spacer"></span>
+          <button class="btn" type="button" id="replay">[ REPETIR ]</button>
+          <button class="btn" type="button" id="speed" aria-label="Velocidad">[ x1 ]</button>
+        </div>
+        <div class="stage">
+          <svg id="diagram" viewBox="0 0 1000 470" role="group" aria-label="Diagrama de puestos y conexiones"></svg>
+          <aside id="sheet" class="sheet" hidden>
+            <div id="sheet-body"></div>
+          </aside>
+        </div>
+        <div class="bottom">
+          <section class="pane term" aria-labelledby="term-title">
+            <div class="pane-head"><span id="term-title">TERMINAL</span><span id="term-job" class="term-job"></span></div>
+            <div id="pending" class="pending" aria-live="polite" hidden></div>
+            <div id="term-out" class="pane-out" role="log" aria-label="Salida de la terminal"></div>
+            <form id="term-form" class="term-line">
+              <label for="term-in">&gt;</label>
+              <input id="term-in" autocomplete="off" spellcheck="false" maxlength="2000" placeholder="Escribe una petición o /help">
+            </form>
+          </section>
+          <section class="pane radios" aria-labelledby="radio-title">
+            <div class="pane-head"><span id="radio-title">RADIOS</span><span id="channels" class="channels" role="group" aria-label="Canal"></span></div>
+            <div id="radio-out" class="pane-out" role="log" aria-label="Mensajes de radio"></div>
+          </section>
+          <section class="pane reg" aria-labelledby="log-title">
+            <div class="pane-head"><span id="log-title">REGISTRO</span></div>
+            <div id="log" class="log pane-out" role="log" aria-label="Registro"></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="view-history" class="view" role="tabpanel" aria-labelledby="tab-history" hidden>
+        <table class="history">
+          <thead>
+            <tr><th>HORA</th><th>CARRIL</th><th>EJECUCIÓN</th><th>AGENTES</th><th>DURACIÓN</th><th>RESULTADO</th></tr>
+          </thead>
+          <tbody id="history-rows"></tbody>
+        </table>
+      </section>
+    </div>
+  </dialog>
+
+  <script src="data/runs.js"></script>
+  <script src="js/muro.js"></script>
+  <script src="js/console.js"></script>
+</body>
+</html>
