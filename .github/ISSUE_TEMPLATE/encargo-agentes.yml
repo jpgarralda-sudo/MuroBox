@@ -1,0 +1,12 @@
+name: Encargo para los agentes
+description: Un encargo de un cliente para que lo reparta el equipo de agentes.
+title: "Encargo: "
+labels: ["para-agentes"]
+body:
+  - type: textarea
+    id: mensaje
+    attributes:
+      label: Mensaje del cliente
+      description: Copia el mensaje tal como lo escribió el cliente.
+    validations:
+      required: true
